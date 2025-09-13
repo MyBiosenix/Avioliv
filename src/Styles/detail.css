@@ -1,0 +1,157 @@
+.detail {
+  background: url('../assets/back1.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: relative;
+  height: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 40px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Gradient overlay */
+.detail::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.6),
+    rgba(255, 0, 168, 0.6),
+    rgba(0, 207, 255, 0.6)
+  );
+  z-index: 0;
+}
+
+.head {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+  line-height: 1.4;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.content {
+  font-size: 18px;
+  max-width: 800px;
+  color: #f1f1f1;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.btns {
+  display: flex;
+  gap: 15px;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btns button {
+  width: 200px;
+  border-radius: 2px;
+  font-size: 18px;
+  padding: 10px 0;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btns button:hover {
+  transform: scale(1.05);
+}
+
+.btn1 {
+  background-color: #00CFFF;
+  color: #3A0D2E;
+}
+
+.btn2 {
+  background-color: white;
+  color: #00CFFF;
+}
+
+/* ---------- MOBILE RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .detail {
+    height: auto;
+    padding: 60px 15px;
+    gap: 20px;
+  }
+
+  .head {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .content {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+
+  .btns {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .btns button {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 450px) {
+  .detail{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .detail::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      rgb(255, 255, 255),
+      rgba(0, 0, 0, 0.6),
+      rgba(0, 207, 255, 0.6)
+    );
+    z-index: 0;
+  }
+  .head {
+    font-size: 20px;
+    width: 90%;
+    color: black;
+  }
+
+  .content {
+    font-size: 15px;
+    width: 90%;
+    color: white;
+  }
+
+  .btns button {
+    font-size: 16px;
+    padding: 8px 0;
+    width: 90%;
+  }
+}
